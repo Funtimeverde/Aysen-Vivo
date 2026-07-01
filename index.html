@@ -56,101 +56,9 @@
         <section class="experiences" id="experiencias">
             <div class="container">
                 <h2>Nuestras Experiencias</h2>
-                
-                <div class="experiences-grid">
-                    <!-- Experience Card 1 -->
-                    <article class="experience-card">
-                        <div class="card-image">
-                            <img src="https://via.placeholder.com/300x200?text=Capillas+de+Mármol" alt="Capillas de Mármol - Navegación por Puerto Río Tranquilo">
-                        </div>
-                        <div class="card-content">
-                            <h3>Capillas de Mármol</h3>
-                            <p class="location">📍 Puerto Río Tranquilo</p>
-                            <p class="category">Navegación</p>
-                            <p class="price">$45.000</p>
-                            <p class="capacity">Cupos: 8</p>
-                            <button class="btn-primary">Ver más</button>
-                        </div>
-                    </article>
-
-                    <!-- Experience Card 2 -->
-                    <article class="experience-card">
-                        <div class="card-image">
-                            <img src="https://via.placeholder.com/300x200?text=Cerro+Castillo" alt="Cerro Castillo - Trekking en Villa Cerro Castillo">
-                        </div>
-                        <div class="card-content">
-                            <h3>Cerro Castillo</h3>
-                            <p class="location">📍 Villa Cerro Castillo</p>
-                            <p class="category">Trekking</p>
-                            <p class="price">$60.000</p>
-                            <p class="capacity">Cupos: 6</p>
-                            <button class="btn-primary">Ver más</button>
-                        </div>
-                    </article>
-
-                    <!-- Experience Card 3 -->
-                    <article class="experience-card">
-                        <div class="card-image">
-                            <img src="https://via.placeholder.com/300x200?text=Pesca+con+Mosca" alt="Pesca con Mosca - Río Simpson">
-                        </div>
-                        <div class="card-content">
-                            <h3>Pesca con Mosca</h3>
-                            <p class="location">📍 Río Simpson</p>
-                            <p class="category">Pesca</p>
-                            <p class="price">$50.000</p>
-                            <p class="capacity">Cupos: 5</p>
-                            <button class="btn-primary">Ver más</button>
-                        </div>
-                    </article>
-
-                    <!-- Experience Card 4 -->
-                    <article class="experience-card">
-                        <div class="card-image">
-                            <img src="https://via.placeholder.com/300x200?text=Patrimonio+Cultural" alt="Patrimonio Cultural - Cochrane">
-                        </div>
-                        <div class="card-content">
-                            <h3>Patrimonio Cultural</h3>
-                            <p class="location">📍 Cochrane</p>
-                            <p class="category">Cultura</p>
-                            <p class="price">$25.000</p>
-                            <p class="capacity">Cupos: 10</p>
-                            <button class="btn-primary">Ver más</button>
-                        </div>
-                    </article>
-
-                    <!-- Experience Card 5 -->
-                    <article class="experience-card">
-                        <div class="card-image">
-                            <img src="https://via.placeholder.com/300x200?text=Kayak+en+Fiordos" alt="Kayak en Fiordos - Caleta Tortel">
-                        </div>
-                        <div class="card-content">
-                            <h3>Kayak en Fiordos</h3>
-                            <p class="location">📍 Caleta Tortel</p>
-                            <p class="category">Navegación</p>
-                            <p class="price">$55.000</p>
-                            <p class="capacity">Cupos: 7</p>
-                            <button class="btn-primary">Ver más</button>
-                        </div>
-                    </article>
-
-                    <!-- Experience Card 6 -->
-                    <article class="experience-card">
-                        <div class="card-image">
-                            <img src="https://via.placeholder.com/300x200?text=Avistamiento+Fauna" alt="Avistamiento de Fauna - Laguna San Rafael">
-                        </div>
-                        <div class="card-content">
-                            <h3>Avistamiento de Fauna</h3>
-                            <p class="location">📍 Laguna San Rafael</p>
-                            <p class="category">Navegación</p>
-                            <p class="price">$65.000</p>
-                            <p class="capacity">Cupos: 4</p>
-                            <button class="btn-primary">Ver más</button>
-                        </div>
-                    </article>
-                </div>
-
+                <div class="experiences-grid"></div>
                 <div class="total-capacity">
-                    <p><strong>Total: 40 cupos</strong> disponibles en todas las experiencias</p>
+                    <p><strong id="totalCupos">Total: 40 cupos</strong> disponibles en todas las experiencias</p>
                 </div>
             </div>
         </section>
@@ -161,7 +69,7 @@
                 <div class="reservation-content">
                     <div class="reservation-form">
                         <h2>Reserva tu experiencia</h2>
-                        <form>
+                        <form id="formularioReserva">
                             <div class="form-group">
                                 <label for="nombre">Nombre completo</label>
                                 <input type="text" id="nombre" name="nombre" placeholder="Ej: Juan Pérez" required>
@@ -176,12 +84,6 @@
                                 <label for="experiencia">Experiencia</label>
                                 <select id="experiencia" name="experiencia" required>
                                     <option value="">Selecciona una experiencia</option>
-                                    <option value="capillas">Capillas de Mármol</option>
-                                    <option value="cerro">Cerro Castillo</option>
-                                    <option value="pesca">Pesca con Mosca</option>
-                                    <option value="patrimonio">Patrimonio Cultural</option>
-                                    <option value="kayak">Kayak en Fiordos</option>
-                                    <option value="fauna">Avistamiento de Fauna</option>
                                 </select>
                             </div>
 

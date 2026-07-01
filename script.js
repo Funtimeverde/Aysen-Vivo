@@ -68,6 +68,7 @@ const experiencias = [
  */
 function inicializarApp() {
     renderizarExperiencias(experiencias);
+    llenarSelectExperiencias();
     agregarEventListeners();
 }
 
@@ -80,7 +81,7 @@ function renderizarExperiencias(lista) {
     grid.innerHTML = '';
 
     if (lista.length === 0) {
-        grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; padding: 2rem;">No hay experiencias disponibles</p>';
+        grid.innerHTML = '<p class="no-results">No hay experiencias disponibles</p>';
         return;
     }
 
@@ -112,6 +113,19 @@ function crearTarjetaExperiencia(exp) {
         </div>
     `;
     return article;
+}
+
+/**
+ * Llena el select de experiencias en el formulario
+ */
+function llenarSelectExperiencias() {
+    const select = document.getElementById('experiencia');
+    experiencias.forEach(exp => {
+        const option = document.createElement('option');
+        option.value = exp.id;
+        option.textContent = exp.nombre;
+        select.appendChild(option);
+    });
 }
 
 /**
@@ -218,7 +232,7 @@ function mostrarConfirmacion() {
  * Limpia el formulario
  */
 function limpiarFormulario() {
-    document.querySelector('form').reset();
+    document.getElementById('formularioReserva').reset();
 }
 
 /**
@@ -235,7 +249,7 @@ function agregarEventListeners() {
     });
 
     // Formulario
-    document.querySelector('form').addEventListener('submit', function(e) {
+    document.getElementById('formularioReserva').addEventListener('submit', function(e) {
         e.preventDefault();
 
         if (validarFormulario()) {
@@ -251,8 +265,7 @@ function agregarEventListeners() {
             const exp = experiencias.find(e => e.id == id);
             if (exp) {
                 document.getElementById('experiencia').value = exp.id;
-                document.querySelector('html').scrollTop = 0;
-                document.body.scrollTop = 0;
+                document.getElementById('reservas').scrollIntoView({ behavior: 'smooth' });
             }
         }
     });
